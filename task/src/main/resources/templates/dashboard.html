@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+</head>
+<body>
+
+<h2>Contacts Dashboard</h2>
+
+<a href="/logout">Logout</a>
+
+<br><br>
+
+<table border="1">
+
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Message</th>
+    </tr>
+    </thead>
+
+    <tbody id="tbody">
+
+    </tbody>
+
+</table>
+
+<script>
+
+    fetch('/contacts')
+        .then(response => response.json())
+        .then(data => {
+
+            const body = document.getElementById("tbody");
+
+            data.forEach(contact => {
+
+                body.innerHTML += `
+        <tr>
+            <td>${contact.id}</td>
+            <td>${contact.name}</td>
+            <td>${contact.email}</td>
+            <td>${contact.message}</td>
+        </tr>
+        `;
+            });
+
+        });
+
+</script>
+
+</body>
+</html>
